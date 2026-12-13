@@ -89,7 +89,26 @@ Defined in the [Structure Index dictionary](../data/dictionaries/structure-index
 
 A public number and a paid table that disagree because they used different denominators is a defect. The dictionary must name the universe: all hosts in the month’s root-page set, including those with no webfonts, unless a table says otherwise.
 
-Suppression rules for small cells are **not written yet**. If a civic or country cut can identify a tiny set of hosts, that cut does not ship until a rule exists.
+If a civic or country cut can identify a tiny set of hosts, that cut does not ship until a suppression rule is fixed in the dictionary. The maintainer has not chosen one yet. Reasonable options:
+
+**Minimum count (primary suppression).** Do not publish a cell when the underlying host count (or another stated unit) is below *k*.  
+- *Protects:* sparse cuts where a single domain or a handful of hosts could be singled out from a total or share.  
+- *Costs the reader:* true small populations disappear from tables; zeros and “suppressed” look alike unless labeled; marginal totals can disagree with visible interior cells.  
+- *Source:* [Frequency tables](https://sdctools.github.io/HandbookSDC/05-frequency-tables.html), Handbook on Statistical Disclosure Control (2nd ed.), on primary cell suppression for count tables.
+
+**Complementary suppression.** After a small cell is withheld, suppress additional cells in the same row or column so a reader cannot recover the hidden count by subtracting published neighbors.  
+- *Protects:* against inference from table arithmetic when only one cell in a margin is sensitive.  
+- *Costs the reader:* more empty cells than the minimum-count rule alone; layout-dependent suppression can surprise users who expect symmetry across cuts.  
+- *Source:* [Magnitude tabular data](https://sdctools.github.io/HandbookSDC/04-magnitude-tabular-data.html), Handbook on Statistical Disclosure Control (2nd ed.), on complementary (secondary) suppression.
+
+**Rounding (coarsening).** Publish counts rounded to a fixed unit (for example nearest 5 or 10) and apply the same rule to derived rates where feasible.  
+- *Protects:* exact small denominators from appearing in every printed table.  
+- *Costs the reader:* components no longer sum to published marginals; percentages need an explicit rounding policy or they disagree with rounded counts; very small true values may appear as zero.  
+- *Source:* [Frequency tables](https://sdctools.github.io/HandbookSDC/05-frequency-tables.html), Handbook on Statistical Disclosure Control (2nd ed.), on conventional and controlled rounding of counts.
+
+The numeric cutoff (*k*), rounding unit, and any complementary-suppression parameters are for the maintainer to choose and to record in the dictionary when a release ships.
+
+`threshold: not set`
 
 ## 7. Validation (intended)
 
