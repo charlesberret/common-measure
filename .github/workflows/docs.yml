@@ -26,4 +26,4 @@ jobs:
         run: cffconvert --validate -i CITATION.cff
 
       - name: Check Markdown links (offline)
-        run: lychee --offline --no-progress './**/*.md'
+        run: lychee --offline --no-progress --hidden './**/*.md'
